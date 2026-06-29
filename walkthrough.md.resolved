@@ -1,0 +1,49 @@
+# DocuChat AI - RAG Chatbot
+
+The RAG (Retrieval-Augmented Generation) Chatbot application is now fully implemented and dockerized.
+
+## Features Implemented
+- **FastAPI Backend (`/backend`)**:
+  - `POST /api/upload`: Accepts PDF files, extracts the text using PyPDF, chunks it, and generates embeddings using the `models/text-embedding-004` from Google Gemini.
+  - `POST /api/chat`: Processes user queries, retrieves relevant chunks from a persistent ChromaDB vector store, and uses `gemini-1.5-flash` to generate context-aware answers.
+- **React Frontend (`/frontend`)**:
+  - Built with Vite, React, and Lucide React icons.
+  - Features a dark-themed, sleek user interface with a sidebar for drag-and-drop PDF uploads and a main area for the chat interface.
+  - Connects to the backend APIs and displays typing indicators, status messages, and chat history.
+- **Docker Orchestration**:
+  - `docker-compose.yml` runs both the frontend and backend services simultaneously.
+  - ChromaDB data is persisted using a local Docker volume (`chroma_data`).
+
+## File Structure
+```
+c:/Users/Asus/Desktop/RAG project/
+├── docker-compose.yml
+├── .env                  <-- You must add your GEMINI_API_KEY here
+├── backend/
+│   ├── main.py           <-- FastAPI app & endpoints
+│   ├── rag.py            <-- Core RAG logic (embeddings, generation, db)
+│   ├── requirements.txt  
+│   └── Dockerfile        
+└── frontend/
+    ├── package.json
+    ├── vite.config.js
+    ├── index.html        
+    ├── src/
+    │   ├── main.jsx      
+    │   ├── App.jsx       <-- Main React UI containing Upload & Chat
+    │   └── index.css     <-- Main responsive & premium stylesheet
+    └── Dockerfile        
+```
+
+## How to Run
+
+> [!IMPORTANT]
+> **Action Required:** Open the `.env` file at `c:/Users/Asus/Desktop/RAG project/.env` and replace `your_gemini_api_key_here` with your actual Google Gemini API Key. The backend will fail to generate embeddings without it.
+
+Once your API key is added, simply open a terminal in `c:/Users/Asus/Desktop/RAG project` and run:
+
+```bash
+docker-compose up --build
+```
+
+You can then access the application at `http://localhost:5173`. Upload a PDF, wait for it to be processed, and start chatting!
