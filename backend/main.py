@@ -5,7 +5,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from typing import List
-import rag
+try:
+    from backend import rag
+except ImportError:
+    import rag
 
 app = FastAPI(title="RAG Chatbot API")
 
@@ -31,8 +34,9 @@ async def upload_pdf(file: UploadFile = File(...)):
     if not file.filename.endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are supported.")
     
-    # Save the file temporarily
-    temp_file_path = f"temp_{file.filename}"
+    # Save the file temporarily (use /tmp in serverless environments like Vercel)
+    temp_dir = "/tmp" if os.getenv("VERCEL") else "."
+    temp_file_path = os.path.join(temp_dir, f"temp_{file.filename}")
     try:
         with open(temp_file_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)

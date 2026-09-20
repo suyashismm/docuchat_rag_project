@@ -7,6 +7,10 @@ from dotenv import load_dotenv
 
 # Load environment variables
 load_dotenv()
+if not os.getenv("GEMINI_API_KEY"):
+    parent_env = os.path.join(os.path.dirname(__file__), "..", ".env")
+    if os.path.exists(parent_env):
+        load_dotenv(parent_env)
 
 # Configure Gemini
 # We assume GEMINI_API_KEY is available in the environment
